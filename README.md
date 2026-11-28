@@ -1,37 +1,41 @@
-# Dhaneshkumar — Software Engineer Portfolio
+# Dhaneshkumar — Senior .NET Backend Engineer
 
-A responsive, dark-themed personal portfolio built with React, TypeScript and Vite.
+A professional portfolio built with React, TypeScript and Vite, published at https://dhaneshravi.github.io/portfolio/.
 
-## Start locally
+## Run locally
 
-1. Install Node.js 20.19+ or 22.12+.
-2. Run `npm install`.
-3. Run `npm run dev` and open the URL shown in your terminal.
-4. Run `npm run build` to generate the deployable `dist/` folder.
+1. Install Node.js 22 and run `npm ci`.
+2. Run `npm run dev`.
+3. Run `npm run build` to type-check and generate `dist/`.
 
-## Add your professional photo
+For a production-equivalent GitHub Pages build in PowerShell:
 
-Copy your own resume photo to `public/photo.jpg`. The hero section automatically displays it in place of the temporary initials placeholder. Use a portrait-oriented image, ideally at least 800 × 1000 pixels.
+```powershell
+$env:PAGES_BASE_PATH = '/portfolio/'
+npm run build
+npm run preview
+```
 
-## Personalize before publishing
+## Maintain the portfolio
 
-- Confirm the case-study wording and employer confidentiality requirements.
-- Add your verified LinkedIn and GitHub profile URLs if you want them displayed (not included because they were not available in the CV text).
-- The downloadable CV is at `public/Dhaneshkumar_CV.docx`. Review whether you want your phone number publicly downloadable.
-- Consider replacing it with a recruiter-friendly PDF version.
-- Confirm whether the stated employment details, work authorization, and availability are current before adding them.
-- Review German Impressum and privacy requirements; the website deliberately includes no analytics or tracking scripts.
-- No contact form is used; contact is via mailto links.
+- `src/content.ts`: professional experience, case studies and skill categories.
+- `src/App.tsx`: page structure, contact links, work preferences and availability.
+- `src/styles.css`: existing dark navy, blue and teal design; responsive layouts and reduced-motion support.
+- `index.html`: title, description, canonical URL, social metadata and Person structured data.
+- `public/photo.jpg`: professional portrait.
+- `public/favicon.svg`: DV tab icon.
+- `public/Dhaneshkumar_CV.docx`: existing downloadable Word CV. No current master PDF was supplied for the November 2026 website update. Replace with the verified current master CV when available, update the link and format label in `src/App.tsx`, and check that the file is suitable for public distribution. The website update does not update the CV itself.
 
-## Deploy to Cloudflare Pages
+Availability is currently set to the second week of January 2027. Update the hero availability band, contact heading and social description when it changes.
 
-1. Create a **private** GitHub repository and push this folder.
-2. In Cloudflare Dashboard → Workers & Pages → Create application → Pages → Connect to Git, authorize your repository.
-3. Framework preset: **Vite**. Build command: `npm run build`. Build output directory: `dist`.
-4. Deploy. Your website receives a public `pages.dev` URL. Future pushes trigger redeployment.
+## Deployment
 
-Hosting service pricing and plan limits may change. Check Cloudflare's current terms before deployment.
+Push to `main` to trigger `.github/workflows/deploy.yml`. GitHub Actions installs dependencies, runs the production build and deploys `dist/` to GitHub Pages. Repository Settings → Pages must use **GitHub Actions** as the source.
 
-## Source material
+The workflow supplies the repository base path. Public assets in React use `import.meta.env.BASE_URL`; the HTML favicon uses `%BASE_URL%`. Preserve these when changing files so project-site URLs keep working.
 
-Experience, skills, education and certification were adapted from the provided 2026 CV. Project descriptions are high-level summaries, not claims of public repositories. No employer source code is included.
+## Content standards
+
+The November 2026 content is based on the owner's supplied portfolio brief. Professional case studies describe individual contributions within engineering teams. They intentionally omit customer identities, proprietary code, operational statistics, unverified metrics and sensitive implementation details. Do not add unsupported architecture or infrastructure claims. Older tools remain secondary to the current .NET/Azure stack.
+
+No analytics, tracking scripts or contact form are included. Fonts are currently loaded from Google Fonts. The earlier template's internal legal reminder has been removed from the public footer; this does not establish that the site meets any particular legal requirements.
